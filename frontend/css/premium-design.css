@@ -1,0 +1,281 @@
+/**
+ * Premium Frontend Design - Intelligent Land Registry
+ * Enhanced visuals, polish, modern aesthetic
+ */
+
+/* ========== BODY & BASE ========== */
+body {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+}
+
+/* ========== NAVBAR PREMIUM ========== */
+.navbar.navbar-advanced {
+    padding: 0.75rem 0;
+    box-shadow: 0 4px 20px rgba(13, 107, 138, 0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand i {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+    opacity: 0.95;
+}
+
+.navbar .btn-outline-light {
+    border-radius: 50px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    border-width: 2px;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-light:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+}
+
+.navbar .btn-warning {
+    border-radius: 50px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    color: var(--primary-700);
+    border: none;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+/* ========== HERO PREMIUM ========== */
+.hero-section.hero-advanced {
+    padding: 120px 0 100px;
+}
+
+.hero-section .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.hero-section h1 {
+    text-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    line-height: 1.2;
+}
+
+.hero-section .lead {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-section .btn-light {
+    border-radius: 50px;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.hero-section .btn-outline-light {
+    border-radius: 50px;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    border-width: 2px;
+}
+
+.hero-visual-wrapper {
+    position: relative;
+}
+
+.hero-image.hero-glow {
+    font-size: 14rem;
+    color: rgba(255,255,255,0.12);
+    filter: drop-shadow(0 0 100px rgba(255,255,255,0.15));
+}
+
+.hero-floating-card {
+    position: absolute;
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero-floating-card i {
+    font-size: 1.5rem;
+    color: var(--primary-500);
+}
+
+.hero-floating-card .floating-label {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.hero-floating-card .floating-value {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.hero-floating-card.card-1 { top: 15%; left: -10%; animation: floatCard 5s ease-in-out infinite; }
+.hero-floating-card.card-2 { bottom: 25%; right: -5%; animation: floatCard 6s ease-in-out infinite 1s; }
+.hero-floating-card.card-3 { bottom: 10%; left: 10%; animation: floatCard 5.5s ease-in-out infinite 0.5s; }
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ========== FEATURES SECTION PREMIUM ========== */
+#features {
+    padding: 5rem 0;
+}
+
+.section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+#features .row {
+    row-gap: 1.5rem;
+}
+
+.feature-card.feature-advanced {
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.feature-card.feature-advanced p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* ========== FOOTER PREMIUM ========== */
+.site-footer {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    color: rgba(255,255,255,0.8);
+    padding: 4rem 0 2rem;
+    margin-top: 4rem;
+}
+
+.site-footer .footer-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.site-footer .footer-desc {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    max-width: 280px;
+}
+
+.site-footer .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer .footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.site-footer .footer-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.site-footer .footer-links a:hover {
+    color: white;
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ========== TOAST PREMIUM ========== */
+.toast {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border: none;
+}
+
+.toast-header {
+    font-weight: 600;
+}
+
+/* ========== SCROLLBAR PREMIUM ========== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ========== SELECTION ========== */
+::selection {
+    background: var(--primary-200);
+    color: var(--primary-900);
+}

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Land Registry System</title>
+    
+    {% load static %}
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="{% static 'vendor/fontawesome/css/all.min.css' %}" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/advanced-design.css' %}" rel="stylesheet">
+    <link href="{% static 'css/premium-design.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary navbar-advanced">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-landmark me-2"></i>
+                Land Registry System
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <div id="authButtons">
+                    <button class="btn btn-outline-light me-2" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </button>
+                    <button class="btn btn-warning" onclick="showRegisterModal()">
+                        <i class="fas fa-user-plus me-1"></i>Register
+                    </button>
+                </div>
+                <div id="userMenu" style="display: none;">
+                    <div class="dropdown me-2">
+                        <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="dropdown" id="notificationsDropdown" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationBadge" style="display: none;">0</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" style="min-width: 320px; max-height: 400px; overflow-y: auto;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><div id="notificationList" class="px-3 py-2 text-muted small">Loading...</div></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-center small" href="#" onclick="showAllNotifications(); return false;">View all</a></li>
+                        </ul>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>
+                            <span id="userName">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showProfile(); return false;">
+                                <i class="fas fa-user-circle me-2"></i>Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showNomineeManagement(); return false;" id="nomineeMenuItem" style="display: none;">
+                                <i class="fas fa-users me-2"></i>Manage Nominees
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showMutationsList(); return false;">
+                                <i class="fas fa-file-contract me-2"></i>View Mutations
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout(); return false;">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section hero-advanced">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="hero-badge"><i class="fas fa-shield-alt me-1"></i> AI-Powered • Secure</span>
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        Intelligent Land Registry System
+                    </h1>
+                    <p class="lead text-white mb-4">
+                        Secure, transparent, and AI-powered land record management with fraud detection and dual approval workflows.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button class="btn btn-light btn-lg btn-advanced" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                        </button>
+                        <button class="btn btn-outline-light btn-lg btn-advanced" onclick="scrollToFeatures()">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual-wrapper position-relative">
+                        <div class="hero-image hero-glow">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="hero-floating-card card-1 d-none d-lg-flex">
+                            <i class="fas fa-file-contract"></i>
+                            <div>
+                                <div class="floating-label">Documents</div>
+                                <div class="floating-value">Verified</div>
+                            </div>
+                        </div>
+                        <div class="hero-floating-card card-2 d-none d-lg-flex">
+                            <i class="fas fa-lock"></i>
+                            <div>
+                                <div class="floating-label">Security</div>
+                                <div class="floating-value">JWT + OTP</div>
+                            </div>
+                        </div>
+                        <div class="hero-floating-card card-3 d-none d-lg-flex">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <div class="floating-label">Roles</div>
+                                <div class="floating-value">RBAC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Why Choose Our Platform</h2>
+                <p class="section-subtitle">Built for security, transparency, and efficiency in land record management</p>
+            </div>
+            <div class="row text-center stagger-children">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure Authentication</h3>
+                        <p>Multi-factor authentication with JWT tokens and OTP verification for maximum security.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h3>Role-Based Access</h3>
+                        <p>Granular permissions for Land Owners, Nominees, and Government Officials.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI Fraud Detection</h3>
+                        <p>Advanced machine learning algorithms to detect fraudulent documents and activities.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Dual Approval</h3>
+                        <p>Owner and nominee approval workflow for critical land mutations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Audit Trail</h3>
+                        <p>Complete tamper-proof audit logging for all system activities.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card feature-advanced">
+                        <div class="feature-icon feature-icon-advanced">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <h3>GIS Integration</h3>
+                        <p>Geospatial search and mapping capabilities for land records.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) - Advanced Design -->
+    <section id="dashboardSection" class="py-5 dashboard-advanced" style="display: none;">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header animate-fade-in">
+                <div class="dashboard-welcome">Welcome back, <span id="dashboardUserName">User</span></div>
+                <h2 class="dashboard-title">Land Registry Dashboard</h2>
+                <p class="dashboard-subtitle">Manage your land records, mutations, and documents in one place</p>
+            </div>
+            
+            <!-- Quick Stats - Advanced -->
+            <div id="dashboardStats" class="dashboard-stats-grid">
+                <div class="dashboard-stat-card stat-primary animate-slide-up">
+                    <div class="dashboard-stat-icon bg-primary"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="dashboard-stat-value" id="totalLandRecords">0</div>
+                    <div class="dashboard-stat-label">Total Land Records</div>
+                </div>
+                <div class="dashboard-stat-card stat-success animate-slide-up" style="animation-delay: 0.05s">
+                    <div class="dashboard-stat-icon bg-success"><i class="fas fa-check-circle"></i></div>
+                    <div class="dashboard-stat-value" id="verifiedRecords">0</div>
+                    <div class="dashboard-stat-label">Verified Records</div>
+                </div>
+                <div class="dashboard-stat-card stat-warning animate-slide-up" style="animation-delay: 0.1s">
+                    <div class="dashboard-stat-icon bg-warning"><i class="fas fa-file-contract"></i></div>
+                    <div class="dashboard-stat-value" id="pendingMutations">0</div>
+                    <div class="dashboard-stat-label">Pending Mutations</div>
+                </div>
+                <div class="dashboard-stat-card stat-danger animate-slide-up" style="animation-delay: 0.15s">
+                    <div class="dashboard-stat-icon bg-danger"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="dashboard-stat-value" id="disputedRecords">0</div>
+                    <div class="dashboard-stat-label">Disputed Records</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Activity - Advanced -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="dashboard-action-card animate-slide-up">
+                        <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                        <div class="dashboard-action-grid">
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showAddLandRecord()">
+                                <i class="fas fa-plus"></i>
+                                <span>Add Land Record</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showMutationRequest()">
+                                <i class="fas fa-file-contract"></i>
+                                <span>Request Mutation</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showDocumentUpload()">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload Document</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showSearchRecords()">
+                                <i class="fas fa-search"></i>
+                                <span>Search Records</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showMutationsList()">
+                                <i class="fas fa-file-contract"></i>
+                                <span>View Mutations</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showNomineeManagement()" id="nomineeActionBtn" style="display: none;">
+                                <i class="fas fa-users"></i>
+                                <span>Manage Nominees</span>
+                            </button>
+                            <button type="button" class="dashboard-action-btn btn-advanced" onclick="showNotificationsPanel()">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="dashboard-activity-card animate-slide-up">
+                        <h4><i class="fas fa-clock"></i> Recent Activity</h4>
+                        <div id="recentActivity" class="dashboard-activity-list">
+                            <div class="dashboard-empty"><i class="fas fa-spinner fa-spin"></i><br>Loading activity...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal - Enhanced Design -->
+    <div class="modal fade modal-advanced login-modal-enhanced" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-advanced login-modal-content">
+                <div class="login-modal-layout">
+                    <!-- Left: Branding Panel -->
+                    <div class="login-branding-panel">
+                        <div class="login-branding-inner">
+                            <div class="login-brand-icon"><i class="fas fa-landmark"></i></div>
+                            <h3 class="login-brand-title">Land Registry</h3>
+                            <p class="login-brand-subtitle">Secure access to your land records and mutation requests</p>
+                            <ul class="login-features">
+                                <li><i class="fas fa-shield-alt"></i> JWT authenticated</li>
+                                <li><i class="fas fa-lock"></i> Role-based access</li>
+                                <li><i class="fas fa-file-contract"></i> Audit trail</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Right: Form Panel -->
+                    <div class="login-form-panel">
+                        <div class="login-form-header">
+                            <h4 class="login-form-title">Welcome back</h4>
+                            <p class="login-form-subtitle">Sign in to continue</p>
+                            <button type="button" class="btn-close login-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="login-form-body">
+                            <form id="loginForm">
+                                <div class="mb-4">
+                                    <label class="form-label">Email address</label>
+                                    <div class="input-group login-input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control form-advanced" id="loginEmail" placeholder="name@example.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Password</label>
+                                    <div class="input-group login-input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control form-advanced" id="loginPassword" placeholder="Enter your password" required>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                                        </div>
+                                        <a href="#" class="login-forgot-link">Forgot password?</a>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-advanced w-100 py-3 login-submit-btn">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign in
+                                </button>
+                                <p class="login-register-prompt mt-4 text-center">
+                                    Don't have an account? <a href="#" onclick="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide(); showRegisterModal();">Register</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal - Enhanced Design -->
+    <div class="modal fade modal-advanced register-modal-enhanced" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content modal-advanced register-modal-content">
+                <div class="register-modal-layout">
+                    <!-- Left: Branding Panel -->
+                    <div class="register-branding-panel">
+                        <div class="register-branding-inner">
+                            <div class="register-brand-icon"><i class="fas fa-user-plus"></i></div>
+                            <h3 class="register-brand-title">Create Account</h3>
+                            <p class="register-brand-subtitle">Join the Land Registry System to manage your land records securely</p>
+                            <ul class="register-features">
+                                <li><i class="fas fa-map-marked-alt"></i> Track land records</li>
+                                <li><i class="fas fa-file-signature"></i> Request mutations</li>
+                                <li><i class="fas fa-user-shield"></i> Secure & verified</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Right: Form Panel -->
+                    <div class="register-form-panel">
+                        <div class="register-form-header">
+                            <h4 class="register-form-title">Register</h4>
+                            <p class="register-form-subtitle">Fill in your details to get started</p>
+                            <button type="button" class="btn-close register-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="register-form-body">
+                            <form id="registerForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">First Name</label>
+                                        <div class="input-group login-input-group">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                            <input type="text" class="form-control form-advanced" id="firstName" placeholder="John" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Last Name</label>
+                                        <div class="input-group login-input-group">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                            <input type="text" class="form-control form-advanced" id="lastName" placeholder="Doe" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email address</label>
+                                    <div class="input-group login-input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control form-advanced" id="registerEmail" placeholder="name@example.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <div class="input-group login-input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        <input type="tel" class="form-control form-advanced" id="phoneNumber" placeholder="+1 234 567 8900" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Role</label>
+                                    <div class="input-group login-input-group">
+                                        <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                                        <select class="form-select form-advanced" id="userRole" required>
+                                            <option value="">Select your role</option>
+                                            <option value="LAND_OWNER">Land Owner</option>
+                                            <option value="NOMINEE">Nominee</option>
+                                            <option value="GOVT_OFFICIAL">Government Official</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Password</label>
+                                        <div class="input-group login-input-group">
+                                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                            <input type="password" class="form-control form-advanced" id="registerPassword" placeholder="Min 8 characters" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Confirm Password</label>
+                                        <div class="input-group login-input-group">
+                                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                            <input type="password" class="form-control form-advanced" id="confirmPassword" placeholder="Repeat password" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-advanced w-100 py-3 login-submit-btn">
+                                    <i class="fas fa-user-plus me-2"></i>Create account
+                                </button>
+                                <p class="login-register-prompt mt-4 text-center">
+                                    Already have an account? <a href="#" onclick="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide(); showLoginModal();">Sign in</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand"><i class="fas fa-landmark me-2"></i>Land Registry System</div>
+                    <p class="footer-desc">Secure, transparent, and AI-powered land record management for governments and citizens.</p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h6 class="text-white mb-3">Product</h6>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToFeatures(); return false;">Features</a></li>
+                        <li><a href="#" onclick="showLoginModal(); return false;">Login</a></li>
+                        <li><a href="#" onclick="showRegisterModal(); return false;">Register</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
+                    <h6 class="text-white mb-3">Resources</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="text-white mb-3">Legal</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                &copy; 2025 Land Registry System. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Message here
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <!-- Design Automation - modal factory, skeleton loaders, theme -->
+    <script src="{% static 'js/design-automation.js' %}"></script>
+    <!-- Custom JS - Order matters: api → auth → dashboard → main -->
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
